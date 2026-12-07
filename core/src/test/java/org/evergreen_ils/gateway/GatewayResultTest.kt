@@ -414,6 +414,18 @@ class GatewayResultTest {
         assertEquals("The system could not find any items to match this hold request", result.errorMessage)
     }
 
+    // placeHold also can fail with "success":0.
+    // See Holds::check_title_hold().
+    @Test
+    fun test_placeHold_failWithPlaceUnfillable() {
+        val json = """
+            {"payload":[{"result":{"place_unfillable":0,"success":0,"age_protected_copy":null},"target":1818260}],"status":200}
+            """
+        val result = GatewayResult.create(json)
+        assertTrue(result.failed)
+        assertEquals("The system could not find any items to match this hold request", result.errorMessage)
+    }
+
     // Test to handle https://bugs.launchpad.net/opensrf/+bug/1883169
     @Test
     fun test_gatewayErrorResponseIsNotValidJSON() {
