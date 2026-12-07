@@ -51,6 +51,7 @@ import net.kenstir.ui.AppState
 import net.kenstir.ui.BaseActivity.Companion.activityForNotificationType
 import net.kenstir.ui.account.AccountUtils
 import net.kenstir.ui.account.AuthenticatorActivity.Companion.ARG_ACCOUNT_NAME
+import net.kenstir.ui.account.RestoreCredentialsManager
 import net.kenstir.ui.account.getAccountManagerResult
 import net.kenstir.ui.pn.PushNotification
 import net.kenstir.ui.util.appInfo
@@ -163,6 +164,14 @@ class LaunchActivity : AppCompatActivity() {
     private fun onLaunchSuccess() {
         Log.d(TAG, object{}.javaClass.enclosingMethod?.name ?: "")
 
+        // Create restore key if user is signed in and restore key not already created
+        if (App.account.username.isNotEmpty() && !RestoreCredentialsManager.hasSyncedRestoreKey(this)) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                val creationJson = RestoreCredentialsManager.getMockCreationOptionsJson(userHandle = App.account.username)
+                RestoreCredentialsManager.createRestoreKey(this@LaunchActivity, creationJson)
+            }
+        }
+
         // FCM: handle launch from push notification
         //intent.extras?.dumpBundleContents("[init][fcm]", "onLaunchSuccess")
         if (intent.hasExtra("google.message_id") ||
@@ -190,6 +199,16 @@ class LaunchActivity : AppCompatActivity() {
         // happens, it is safe to update the UI.
         GlobalScope.launch(Dispatchers.Main) {
             try {
+                // Tier-2 Foreground Restore Credential Check when no accounts exist on device
+                val existingAccounts = AccountUtils.getAccountsByType(this@LaunchActivity)
+                if (existingAccounts.isEmpty() && accountName == null) {
+                    val authJson = RestoreCredentialsManager.getMockRequestOptionsJson()
+                    val restoreResponse = RestoreCredentialsManager.getRestoreKey(this@LaunchActivity, authJson)
+                    if (!restoreResponse.isNullOrEmpty()) {
+                        Log.d(TAG, "[creds] Tier-2 RestoreCredential retrieved during foreground launch")
+                    }
+                }
+
                 //injectRandomFailure("launchLoginFlow", 25)
                 getAccount(accountName)
                 mModel.loadServiceData(this@LaunchActivity)

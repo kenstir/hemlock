@@ -72,6 +72,10 @@ dependencies {
     api libs.appcompat
     api libs.recyclerView
     api libs.constraintLayout
+    api libs.credentials
+    api libs.credentialsPlayServicesAuth
+    api libs.firebaseMessaging
+    api libs.coroutinesPlayServices
     implementation libs.coreKtx
     implementation libs.coroutinesCore
     implementation libs.coroutinesAndroid

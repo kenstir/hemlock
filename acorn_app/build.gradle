@@ -78,6 +78,9 @@ dependencies {
     if (findProject(':assets:pro') != null) {
         implementation project(':assets:pro')
     }
+    implementation platform(libs.firebaseBom)
+    implementation libs.firebaseMessaging
+    implementation libs.coroutinesPlayServices
     androidTestImplementation libs.espressoCore
     testImplementation libs.junit
 }

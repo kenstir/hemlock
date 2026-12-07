@@ -21,6 +21,8 @@
 
     <application
         android:allowBackup="true"
+        android:fullBackupOnly="true"
+        android:backupAgent="net.kenstir.apps.acorn.AcornBackupAgent"
         android:icon="@mipmap/launcher_icon"
         android:label="@string/app_label"
         android:theme="@style/HemlockDarkNoActionBar"

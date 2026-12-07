@@ -52,6 +52,7 @@ import kotlinx.coroutines.yield
 import net.kenstir.hemlock.R
 import net.kenstir.logging.Log
 import net.kenstir.ui.account.AccountUtils
+import net.kenstir.ui.account.RestoreCredentialsManager
 import net.kenstir.ui.pn.NotificationType
 import net.kenstir.ui.pn.PushNotification
 import net.kenstir.ui.util.ProgressDialogFragment
@@ -373,6 +374,7 @@ open class BaseActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     private suspend fun logoutAndClearAccounts() {
         logout()
         AccountUtils.removeAllAccounts(this@BaseActivity)
+        RestoreCredentialsManager.clearRestoreKey(this@BaseActivity)
         Lifecycle.restartApp(this@BaseActivity)
     }
 
@@ -382,6 +384,7 @@ open class BaseActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         App.svc.user.deleteSession(account)
         AccountUtils.invalidateAuthToken(this, account.authToken)
         AccountUtils.clearPassword(this, account.username)
+        RestoreCredentialsManager.clearRestoreKey(this)
         account.clearAuthToken()
     }
 
