@@ -12,6 +12,7 @@
   "Response is not JSON" or "Connect timeout has expired".
 * Fix issue where advanced hold failed silently, but should have alerted
   "The system could not find any items to match this hold request".
+* internal: Upgrade to Android Studio Rabbit 3 and AGP 9.5.0
 
 ## 5.2.0
 
