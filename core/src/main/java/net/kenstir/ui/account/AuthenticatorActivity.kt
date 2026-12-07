@@ -43,6 +43,7 @@ import net.kenstir.ui.util.launchURL
 import net.kenstir.ui.util.logBundleSize
 import net.kenstir.ui.util.showAlert
 import net.kenstir.util.Analytics
+import net.kenstir.util.isServerOfflineError
 
 open class AuthenticatorActivity: AccountAuthenticatorActivity() {
     protected var accountManager: AccountManager? = null
@@ -175,6 +176,9 @@ open class AuthenticatorActivity: AccountAuthenticatorActivity() {
                     is Result.Success -> authtoken = result.get()
                     is Result.Error -> {
                         result.exception.message?.let { errorMessage = it }
+                        // TODO: handle server offline error in a more user-friendly way, e.g., show a dialog with
+                        // a link.  See also
+                        //val isServerOffline = result.exception.isServerOfflineError()
                         showAlert(errorMessage)
                         return@async
                     }

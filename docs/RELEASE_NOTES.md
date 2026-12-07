@@ -4,8 +4,11 @@
 * chore: Target Android 17
 
 ### Fixed
-* Say "No internet connection" if login fails and the device is offline.
-  This replaces the detailed exception such as "Unable to resolve host".
+* Report "No internet connection" if login fails and the device is offline.
+  This is a better user-facing message than "Unable to resolve host".
+* Report "Server offline" if login fails and the error indicates the
+  server is offline. This is a better user-facing message than
+  "Response is not JSON" or "Connect timeout has expired".
 
 ## 5.2.0
 
