@@ -1,6 +1,7 @@
 ## UPCOMING
 
 ### New
+* Support Zero-Tap Sign-In restoration when a user moves to a new Android device
 * chore: Target Android 17
 
 ### Fixed
