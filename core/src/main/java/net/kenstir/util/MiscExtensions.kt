@@ -38,9 +38,8 @@ fun Exception.getCustomMessage(): String {
     return "Cancelled"
 }
 
-    /**
-     * returns true if the exception caught during launch looks like the server is offline or unreachable
-     */
+/** returns true if the exception caught during launch looks like the server is offline or unreachable
+ */
 fun Throwable?.isServerOfflineError(): Boolean {
     if (this == null) return false
     // seen these; see also MiscExtensionsTest
