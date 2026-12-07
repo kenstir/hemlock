@@ -9,6 +9,7 @@
 * Report "Server offline" if login fails and the error indicates the
   server is offline. This is a better user-facing message than
   "Response is not JSON" or "Connect timeout has expired".
+* Fix issue where advanced hold failed but there was no error
 
 ## 5.2.0
 
