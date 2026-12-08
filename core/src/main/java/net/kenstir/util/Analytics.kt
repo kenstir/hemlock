@@ -21,6 +21,7 @@ import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.provider.Settings
 import androidx.core.os.bundleOf
+import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import net.kenstir.hemlock.R
@@ -117,7 +118,16 @@ object Analytics {
     fun initialize(context: Context) {
         if (initialized) return
 
-        mAnalytics = FirebaseAnalytics.getInstance(context)
+        try {
+            if (FirebaseApp.getApps(context).isEmpty()) {
+                FirebaseApp.initializeApp(context)
+            }
+            if (FirebaseApp.getApps(context).isNotEmpty()) {
+                mAnalytics = FirebaseAnalytics.getInstance(context)
+            }
+        } catch (e: Exception) {
+            Log.d(TAG, "[analytics] Could not initialize FirebaseApp", e)
+        }
 
         val setting: String? = Settings.System.getString(context.contentResolver, "firebase.test.lab")
         runningInTestLab = (setting == "true")
@@ -127,7 +137,13 @@ object Analytics {
             analytics = true
         } else {
             Log.d(TAG, "[analytics] Disabling Crashlytics")
-            FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = false
+            try {
+                if (FirebaseApp.getApps(context).isNotEmpty()) {
+                    FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = false
+                }
+            } catch (e: Exception) {
+                Log.d(TAG, "[analytics] Could not disable Crashlytics", e)
+            }
             analytics = false
         }
 

@@ -29,6 +29,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
+import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
@@ -153,13 +154,23 @@ open class MainBaseActivity : BaseActivity() {
     }
 
     suspend fun fetchFcmNotificationToken(): Result<String> {
-        val task = FirebaseMessaging.getInstance().token
-        task.await()
-        if (!task.isSuccessful) {
-            return Result.Error(task.exception ?: Exception("Failed fetching notification token"))
+        try {
+            if (FirebaseApp.getApps(this).isEmpty()) {
+                FirebaseApp.initializeApp(this)
+            }
+            if (FirebaseApp.getApps(this).isEmpty()) {
+                return Result.Error(Exception("FirebaseApp is not initialized"))
+            }
+            val task = FirebaseMessaging.getInstance().token
+            task.await()
+            if (!task.isSuccessful) {
+                return Result.Error(task.exception ?: Exception("Failed fetching notification token"))
+            }
+            val token = task.result
+            return Result.Success(token)
+        } catch (e: Exception) {
+            return Result.Error(e)
         }
-        val token = task.result
-        return Result.Success(token)
     }
 
     /** Create channels to show notifications.

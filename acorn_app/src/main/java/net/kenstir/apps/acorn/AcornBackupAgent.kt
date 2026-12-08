@@ -21,6 +21,7 @@ import android.app.backup.BackupAgent
 import android.app.backup.BackupDataInput
 import android.app.backup.BackupDataOutput
 import android.os.ParcelFileDescriptor
+import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -44,8 +45,15 @@ class AcornBackupAgent : BackupAgent() {
                 if (!restoreResponse.isNullOrEmpty()) {
                     Log.d(TAG, "[creds] Zero-Tap Sign-In RestoreCredential successfully retrieved in background")
                     try {
-                        val token = FirebaseMessaging.getInstance().token.await()
-                        Log.d(TAG, "[creds] FCM notification token refreshed after restore: $token")
+                        if (FirebaseApp.getApps(this@AcornBackupAgent).isEmpty()) {
+                            FirebaseApp.initializeApp(this@AcornBackupAgent)
+                        }
+                        if (FirebaseApp.getApps(this@AcornBackupAgent).isNotEmpty()) {
+                            val token = FirebaseMessaging.getInstance().token.await()
+                            Log.d(TAG, "[creds] FCM notification token refreshed after restore: $token")
+                        } else {
+                            Log.d(TAG, "[creds] Could not refresh FCM token: FirebaseApp is not initialized")
+                        }
                     } catch (e: Exception) {
                         Log.d(TAG, "[creds] Could not refresh FCM token during restore", e)
                     }
