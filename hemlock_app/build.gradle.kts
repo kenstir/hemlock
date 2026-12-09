@@ -16,9 +16,6 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.setProperty("storeFile", "/dev/null")
 }
 
-val globalVersionName: String by rootProject.extra
-val globalVersionCode: Int by rootProject.extra
-
 android {
     compileSdk = 37
     defaultConfig {
@@ -26,8 +23,8 @@ android {
         targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        versionName = globalVersionName
-        versionCode = globalVersionCode
+        versionName = rootProject.extra["globalVersionName"] as String
+        versionCode = rootProject.extra["globalVersionCode"] as Int
     }
     signingConfigs {
         create("release") {
