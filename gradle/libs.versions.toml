@@ -28,6 +28,7 @@ constraintLayout = { module = "androidx.constraintlayout:constraintlayout", vers
 coreKtx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 coroutinesAndroid = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutinesCore = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutinesPlayServices = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutines" }
 espressoCore = { module = "androidx.test.espresso:espresso-core", version.ref = "espresso" }
 firebaseAnalytics = { module = "com.google.firebase:firebase-analytics" }
 firebaseBom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }

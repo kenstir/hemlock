@@ -21,16 +21,20 @@ plugins {
 // passed as arguments to instrumented tests in core/build.gradle, and
 // passed as system properties to unit tests in core/build.gradle.
 // They can be overridden in (git-ignored) secret.gradle
-ext.testServer = "https://demo.evergreencatalog.com"
-ext.testUsername = "hemlock"
-ext.testPassword = "1234"
-ext.testHttpbinServer = "https://httpbin.org"
-def secretGradleFile = rootProject.file("secret/secret.gradle")
-if (secretGradleFile.exists()) {
-    apply from: secretGradleFile
+extra["testServer"] = "https://demo.evergreencatalog.com"
+extra["testUsername"] = "hemlock"
+extra["testPassword"] = "1234"
+extra["testHttpbinServer"] = "https://httpbin.org"
+
+val secretGradleKts = rootProject.file("secret/secret.gradle.kts")
+val secretGradle = rootProject.file("secret/secret.gradle")
+if (secretGradleKts.exists()) {
+    apply(from = secretGradleKts)
+} else if (secretGradle.exists()) {
+    apply(from = secretGradle)
 }
 
-apply from: rootProject.file("version.gradle")
+apply(from = rootProject.file("version.gradle.kts"))
 
 allprojects {
     repositories {

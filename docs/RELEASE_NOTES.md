@@ -16,6 +16,7 @@
 * internal: Upgrade app dependencies
   - Upgrade to firebaseBom 35.2.0
   - Upgrade to AGP 9.5.3
+* chore: Migrate build scripts to kotlin DSL
 
 ## 5.2.0
 
