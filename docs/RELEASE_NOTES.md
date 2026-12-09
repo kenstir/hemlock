@@ -1,4 +1,4 @@
-## UPCOMING
+## 5.3.0
 
 ### New
 * chore: Target Android 17
@@ -12,11 +12,9 @@
   "Response is not JSON" or "Connect timeout has expired".
 * Fix issue where advanced hold failed silently, but should have alerted
   "The system could not find any items to match this hold request".
-* internal: Upgrade to Android Studio Rabbit 3 and AGP 9.5.0
-* internal: Upgrade app dependencies
-  - Upgrade to firebaseBom 35.2.0
-  - Upgrade to AGP 9.5.3
-* chore: Migrate build scripts to kotlin DSL
+* chore: Upgrade to Android Studio Rabbit 3 and AGP 9.5.0
+* chore: Upgrade app dependencies to fix bugs, improve performance, and reduce tech debt
+* chore: Migrate build scripts to modern kotlin DSL
 
 ## 5.2.0
 
