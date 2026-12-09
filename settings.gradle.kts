@@ -22,8 +22,7 @@ include(":pines_app")
 include(":sagecat_app")
 
 // include assets/pro module if it is checked out
-val proAssetsFile = file("assets/pro")
-if (proAssetsFile.exists()) {
+if (file("assets/pro/build.gradle.kts").exists() || file("assets/pro/build.gradle").exists()) {
     include(":assets:pro")
 }
 include(":assets:opensource")
