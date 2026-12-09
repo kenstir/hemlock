@@ -15,11 +15,11 @@ plugins {
 
 // load signing keys from a secret file
 def keystoreProperties = new Properties()
-def keystorePropertiesFile = rootProject.file('secret/keystore.properties')
+def keystorePropertiesFile = rootProject.file("secret/keystore.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 } else {
-    keystoreProperties.setProperty('storeFile', '/dev/null')
+    keystoreProperties.setProperty("storeFile", "/dev/null")
 }
 
 android {
@@ -34,10 +34,10 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file(keystoreProperties['storeFile'])
-            storePassword keystoreProperties['storePassword']
-            keyAlias keystoreProperties['originalUploadKeyAlias']
-            keyPassword keystoreProperties['originalUploadKeyPassword']
+            storeFile file(keystoreProperties["storeFile"])
+            storePassword keystoreProperties["storePassword"]
+            keyAlias keystoreProperties["originalUploadKeyAlias"]
+            keyPassword keystoreProperties["originalUploadKeyPassword"]
         }
     }
     buildTypes {
@@ -52,7 +52,7 @@ android {
             shrinkResources = true
 
             // include ProGuard rules files
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
 
             // use signingConfig defined above
             signingConfig = signingConfigs.release
@@ -67,11 +67,11 @@ android {
             jvmTarget.set(JvmTarget.JVM_17)
         }
     }
-    namespace = 'net.kenstir.apps.hemlock'
+    namespace = "net.kenstir.apps.hemlock"
 }
 
 dependencies {
-    implementation project(':core')
+    implementation project(":core")
     androidTestImplementation libs.espressoCore
     testImplementation libs.junit
 }

@@ -15,16 +15,16 @@ android {
     testOptions {
         unitTests.all {
             // use system properties to pass same test parameters as above
-            systemProperty 'testEvergreenServer', testServer
-            systemProperty 'testEvergreenUsername', testUsername
-            systemProperty 'testEvergreenPassword', testPassword
-            systemProperty 'testHttpbinServer', testHttpbinServer
+            systemProperty "testEvergreenServer", testServer
+            systemProperty "testEvergreenUsername", testUsername
+            systemProperty "testEvergreenPassword", testPassword
+            systemProperty "testHttpbinServer", testHttpbinServer
         }
     }
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
     compileOptions {
@@ -40,7 +40,7 @@ android {
         viewBinding = false
         buildConfig = true
     }
-    namespace = 'net.kenstir.hemlock'
+    namespace = "net.kenstir.hemlock"
 }
 
 repositories {
@@ -63,7 +63,7 @@ dependencies {
     implementation libs.ktorClientCore
     implementation libs.ktorClientLogging
     implementation libs.ktorSerializationKotlinxJson
-    //implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    //implementation "com.squareup.okhttp3:logging-interceptor:4.12.0"
     implementation libs.coil
     implementation libs.coilNetworkOkhttp
 
@@ -85,5 +85,5 @@ dependencies {
     androidTestImplementation libs.kotlinxCoroutinesTest
 
     // useful for debugging TransactionTooLargeException
-    //implementation 'com.gu.android:toolargetool:0.3.0'
+    //implementation "com.gu.android:toolargetool:0.3.0"
 }
