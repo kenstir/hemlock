@@ -3,7 +3,7 @@
 ### handle arguments
 
 tag=
-target=develop
+target=HEAD
 title=
 file=docs/RELEASE_NOTES.md
 
