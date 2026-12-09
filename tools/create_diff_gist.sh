@@ -26,7 +26,8 @@ set -e
 git diff $tag $target -- $file
 
 echo
-read -p 'Create gist [n] ? ' ans
+#read -p 'Create gist [n] ? ' ans
+ans=y
 case "$ans" in
 [Yy]*)
     ;;
