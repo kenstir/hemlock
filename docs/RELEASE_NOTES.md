@@ -8,6 +8,7 @@
 * Report "No internet connection" if login fails and the device is offline.  This improves on "Unable to resolve host".
 * Report "Server offline" if login fails and the error indicates the server is offline.  This improves on "Response is not JSON" or "Connect timeout has expired".
 * Fix issue where advanced hold failed silently, but should have failed with "The system could not find any items to match this hold request".
+* Do not allow tap-to-zoom on missing jacket cover
 * chore: Upgrade to Android Studio Rabbit 3 and AGP 9.5.0
 * chore: Upgrade app dependencies to fix bugs, improve performance, and reduce tech debt
 * chore: Migrate build scripts to modern kotlin DSL
