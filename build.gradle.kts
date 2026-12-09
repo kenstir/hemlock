@@ -29,12 +29,12 @@ extra["testHttpbinServer"] = "https://httpbin.org"
 val secretGradleKts = rootProject.file("secret/secret.gradle.kts")
 val secretGradle = rootProject.file("secret/secret.gradle")
 if (secretGradleKts.exists()) {
-    apply(from = secretGradleKts)
+    apply(mapOf("from" to secretGradleKts))
 } else if (secretGradle.exists()) {
-    apply(from = secretGradle)
+    apply(mapOf("from" to secretGradle))
 }
 
-apply(from = rootProject.file("version.gradle.kts"))
+apply(mapOf("from" to rootProject.file("version.gradle.kts")))
 
 allprojects {
     repositories {
