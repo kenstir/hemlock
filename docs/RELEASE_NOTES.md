@@ -1,8 +1,8 @@
 ## 5.3.0
 
 ### New
-* chore: Target Android 17
-* Update minimum Android version to 7.0 (API 24) as required by Firebase and Jetpack/AndroidX.
+* Target Android 17 to get latest performance improvements
+* Update minimum version to Android 7 (API 24) as required by Firebase and Jetpack/AndroidX
 
 ### Fixed
 * Report "No internet connection" if login fails and the device is offline.  This improves on "Unable to resolve host".
