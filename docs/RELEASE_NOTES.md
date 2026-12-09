@@ -2,6 +2,7 @@
 
 ### New
 * chore: Target Android 17
+* Update minimum Android version to 7.0 (API 24) as required by Firebase and Jetpack/AndroidX.
 
 ### Fixed
 * Report "No internet connection" if login fails and the device is offline.
@@ -12,6 +13,9 @@
 * Fix issue where advanced hold failed silently, but should have alerted
   "The system could not find any items to match this hold request".
 * internal: Upgrade to Android Studio Rabbit 3 and AGP 9.5.0
+* internal: Upgrade app dependencies
+  - Upgrade to firebaseBom 35.2.0
+  - Upgrade to AGP 9.5.3
 
 ## 5.2.0
 
