@@ -23,35 +23,40 @@ import org.junit.Test
 class MiscExtensionsTest {
 
     @Test
-    fun test_Exception_customMessage() {
-        assertEquals("Timeout", java.util.concurrent.TimeoutException().getCustomMessage())
-        assertEquals("Cancelled", java.util.concurrent.CancellationException().getCustomMessage())
-        assertEquals("Cancelled", java.lang.Exception().getCustomMessage())
-        assertEquals("Cancelled", java.lang.Exception("").getCustomMessage())
+    fun test_Exception_userMessage() {
+        assertEquals("Timeout", java.util.concurrent.TimeoutException().userMessage)
+        assertEquals("Cancelled", java.util.concurrent.CancellationException().userMessage)
+        assertEquals("Connect timeout", java.net.ConnectException().userMessage)
+        assertEquals("Connect timeout", io.ktor.client.network.sockets.ConnectTimeoutException("Connect timeout has expired [url=https://example.com, connect_timeout=unknown ms]").userMessage)
+        assertEquals("Unknown error", java.lang.Exception().userMessage)
+        assertEquals("Unknown error", java.lang.Exception("").userMessage)
 
         // the nested exception [ex3] happens if you click away from the AccountManager account picker
         val ex1 = java.util.concurrent.CancellationException()
         val ex2 = android.accounts.OperationCanceledException(null, ex1)
         val ex3 = java.lang.IllegalStateException(null, ex2)
-        assertEquals("Cancelled", ex3.getCustomMessage())
-        assertEquals("Cancelled", ex2.getCustomMessage())
-        assertEquals("Cancelled", ex1.getCustomMessage())
+        assertEquals("Cancelled", ex3.userMessage)
+        assertEquals("Cancelled", ex2.userMessage)
+        assertEquals("Cancelled", ex1.userMessage)
     }
 
     @Test
     fun test_Exception_isServerOffline() {
         // case: nginx is down, got: java.net.ConnectException: Failed to connect to ...
-        assertEquals(true, java.net.ConnectException("Failed to connect to HOST/IP:PORT").isServerOfflineError())
+        assertEquals(true, java.net.ConnectException("Failed to connect to HOST/IP:PORT").isServerOffline)
 
         // case: nginx is up, evergreen down, got: java.io.InterruptedIOException: timeout
-        assertEquals(true, java.io.InterruptedIOException("timeout").isServerOfflineError())
+        assertEquals(true, java.io.InterruptedIOException("timeout").isServerOffline)
 
         // case seen in all the Evergreen Indiana reports
         val msg = "Connect timeout has expired [url=https://evergreen.example.org/osrf-gateway-v1, connect_timeout=unknown ms]"
-        assertEquals(true, io.ktor.client.network.sockets.ConnectTimeoutException(msg).isServerOfflineError())
+        assertEquals(true, io.ktor.client.network.sockets.ConnectTimeoutException(msg).isServerOffline)
+
+        // case: PINES is IP blocking
+        assertEquals(true, javax.net.ssl.SSLHandshakeException("connection closed").isServerOffline)
 
         // server not offline
-        assertEquals(false, null.isServerOfflineError())
+        assertEquals(false, null.isServerOffline)
     }
 
     @Test

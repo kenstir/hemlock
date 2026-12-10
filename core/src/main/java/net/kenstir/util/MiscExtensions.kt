@@ -20,8 +20,7 @@ package net.kenstir.util
 
 import kotlin.random.Random
 
-/** custom message for particular exceptional conditions
- * Not all exception messages are suitable as is for the general public
+/** returns custom message suitable for a user-facing message
  */
 fun Exception.getCustomMessage(): String {
     when (this) {
@@ -30,26 +29,30 @@ fun Exception.getCustomMessage(): String {
         is java.util.concurrent.TimeoutException -> return "Timeout"
         is java.net.SocketTimeoutException -> return "Timeout"
         is java.io.InterruptedIOException -> return "Timeout"
+        is java.net.ConnectException -> return "Connect timeout"
     }
     if (this is java.lang.IllegalStateException && cause is android.accounts.OperationCanceledException) {
         return "Cancelled"
     }
     this.message?.let { if (it.isNotEmpty()) return it }
-    return "Cancelled"
+    return "Unknown error"
 }
+val Exception.userMessage: String get() = getCustomMessage()
 
 /** returns true if the exception caught during launch looks like the server is offline or unreachable
  */
 fun Throwable?.isServerOfflineError(): Boolean {
     if (this == null) return false
-    // seen these; see also MiscExtensionsTest
+
+    // see MiscExtensionsTest for a list of the cases that have been seen in the wild
     if (this is java.net.ConnectException) return true
-    if (this is io.ktor.client.network.sockets.ConnectTimeoutException) return true
     if (this is java.io.InterruptedIOException && this.message?.contains("timeout") == true) return true
+    if (this is javax.net.ssl.SSLHandshakeException && this.message?.contains("connection closed") == true) return true
 
     val msg = this.message ?: ""
     return msg.contains("Connect timeout has expired")
 }
+val Throwable?.isServerOffline: Boolean get() = isServerOfflineError()
 
 /** returns index of item in array that matches [element], or 0 if not found
  *
