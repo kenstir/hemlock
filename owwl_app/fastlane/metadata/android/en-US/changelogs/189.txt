@@ -1,0 +1,5 @@
+* Report "No internet connection" if login fails and the device is offline
+* Report "Can't connect to server" if login fails and the server is offline
+* Fix issue where advanced hold failed silently, but should have failed with "The system could not find any items to match this hold request"
+* Target Android 17 to get latest performance improvements and bug fixes
+* Update minimum version to Android 7
