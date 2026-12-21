@@ -33,3 +33,15 @@ fun isDeviceOnline(context: Context): Boolean {
     return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
             && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
 }
+
+/// Returns true if the device has a VPN connection active
+fun isVpnActive(context: Context): Boolean {
+    val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+
+    // Get the capabilities of the active network
+    val network = cm.activeNetwork ?: return false
+    val caps = cm.getNetworkCapabilities(network) ?: return false
+
+    // Return true if the network has the VPN capability
+    return caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+}

@@ -3,7 +3,7 @@
 ### handle arguments
 
 tag=
-target=develop
+target=HEAD
 title=
 file=docs/RELEASE_NOTES.md
 
@@ -26,7 +26,8 @@ set -e
 git diff $tag $target -- $file
 
 echo
-read -p 'Create gist [n] ? ' ans
+#read -p 'Create gist [n] ? ' ans
+ans=y
 case "$ans" in
 [Yy]*)
     ;;
@@ -39,4 +40,4 @@ esac
 # create the gist
 
 git diff $tag $target -- $file \
-    | gh gist create - -f ${app}_changes.diff -d "$title" -w
+    | gh gist create - -f ${app}_android_changes.diff -d "$title" -w

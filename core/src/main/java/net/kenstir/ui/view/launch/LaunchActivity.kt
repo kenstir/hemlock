@@ -54,11 +54,13 @@ import net.kenstir.ui.account.AuthenticatorActivity.Companion.ARG_ACCOUNT_NAME
 import net.kenstir.ui.account.getAccountManagerResult
 import net.kenstir.ui.pn.PushNotification
 import net.kenstir.ui.util.appInfo
+import net.kenstir.ui.util.appName
 import net.kenstir.ui.util.compatEnableEdgeToEdge
 import net.kenstir.util.Analytics
-import net.kenstir.util.getCustomMessage
 import net.kenstir.util.isDeviceOnline
 import net.kenstir.util.isServerOfflineError
+import net.kenstir.util.isVpnActive
+import net.kenstir.util.userMessage
 
 class LaunchActivity : AppCompatActivity() {
 
@@ -142,14 +144,22 @@ class LaunchActivity : AppCompatActivity() {
     }
 
     private fun onLaunchFailure(ex: Exception? = null) {
+        Log.d(TAG, "onLaunchFailure: ex=${ex?.message}")
+
         // if the device or server is offline, show a more usable message, and do not show the Send Report button
         var isReportableFailure = true
         if (!isDeviceOnline(this)) {
             isReportableFailure = false
-            mProgressText?.text = getString(R.string.no_internet_connection)
+            mProgressText?.text = getString(R.string.no_internet_connection_message)
         } else if (ex.isServerOfflineError() || App.svc.loader.isServerOfflineError(ex)) {
             isReportableFailure = false
-            mProgressText?.text = getString(R.string.server_offline_message, App.svc.loader.serviceUrl)
+            if (isVpnActive(this)) {
+                mProgressText?.text = getString(R.string.server_offline_vpn_active_message,
+                    App.svc.loader.serviceUrl, appName, ex?.userMessage ?: "no details")
+            } else {
+                mProgressText?.text = getString(R.string.server_offline_message,
+                    App.svc.loader.serviceUrl, ex?.userMessage ?: "no details")
+            }
             Linkify.addLinks(mProgressText!!, Linkify.WEB_URLS)
         } else {
             // was already set by the model observer
@@ -194,7 +204,7 @@ class LaunchActivity : AppCompatActivity() {
                 getAccount(accountName)
                 mModel.loadServiceData(this@LaunchActivity)
             } catch (ex: Exception) {
-                mProgressText?.text = ex.getCustomMessage()
+                mProgressText?.text = ex.userMessage
                 Analytics.logFailedLaunch(ex, "launchLoginFlow")
                 onLaunchFailure(ex)
             }

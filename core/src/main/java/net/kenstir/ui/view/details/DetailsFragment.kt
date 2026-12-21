@@ -49,6 +49,7 @@ import net.kenstir.ui.App
 import net.kenstir.ui.BaseActivity
 import net.kenstir.ui.Key
 import net.kenstir.ui.util.launchURL
+import net.kenstir.ui.util.loadFromUrl
 import net.kenstir.ui.util.showAlert
 import net.kenstir.ui.view.bookbags.BookBagUtils.showAddToListDialog
 import net.kenstir.ui.view.holds.PlaceHoldActivity
@@ -83,6 +84,7 @@ class DetailsFragment : Fragment() {
     private var addToBookbagButton: Button? = null
     private var extrasButton: Button? = null
     private var recordImage: ImageView? = null
+    private var recordImageLoaded = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -224,11 +226,15 @@ class DetailsFragment : Fragment() {
 
     private fun initImage(record: BibRecord) {
         val url = App.svc.biblio.imageUrl(record, ImageSize.MEDIUM)
-        recordImage?.load(url)
+        recordImage?.loadFromUrl(url) {
+            recordImageLoaded = true
+        }
 
         recordImage?.setOnClickListener {
-            val url = App.svc.biblio.imageUrl(record, ImageSize.LARGE)
-            showFullScreenImage(url)
+            if (recordImageLoaded) {
+                val url = App.svc.biblio.imageUrl(record, ImageSize.LARGE)
+                showFullScreenImage(url)
+            }
         }
     }
 

@@ -48,3 +48,8 @@ val Context.appInfo: String
         val version = "$appName $verCode ($versionName)"
         return version
     }
+
+val Context.appName: String
+    get() {
+        return getString(R.string.app_label)
+    }
