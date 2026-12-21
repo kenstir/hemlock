@@ -51,7 +51,7 @@ def get_tag_info
   app = get_project().delete_suffix("_app")
   UI.message("app: #{app}")
 
-  version_code, version_name = get_version_info("../../version.gradle")
+  version_code, version_name = get_version_info("../../version.gradle.kts")
   UI.message("version_code: #{version_code}")
   UI.message("version_name: #{version_name}")
 
@@ -61,16 +61,16 @@ def get_tag_info
   return tag, msg
 end
 
-# Returns [version_code, versionString] scraped from version.gradle
-def get_version_info(path = "../version.gradle")
+# Returns [version_code, versionString] scraped from version.gradle.kts
+def get_version_info(path = "../version.gradle.kts")
   content = File.read(path)
 
-  m = content.match(/(globalVersionCode\s*=\s*)(\d+)/)
+  m = content.match(/(globalVersionCode.*\s*=\s*)(\d+)/)
   UI.user_error!("\"globlVersionCode\" not found in #{path}") unless m
 
   version_code = m[2]
 
-  m = content.match(/(globalVersionName\s*=\s*")(\d+)\.(\d+)\.(\d+)\.(\d+)(")/)
+  m = content.match(/(globalVersionName.*\s*=\s*")(\d+)\.(\d+)\.(\d+)\.(\d+)(")/)
   UI.user_error!("\"globlVersionName\" not found in #{path}") unless m
 
   major  = m[2]
@@ -82,7 +82,7 @@ def get_version_info(path = "../version.gradle")
   return version_code, version_name
 end
 
-def increment_version_code(path = "../version.gradle")
+def increment_version_code(path = "../version.gradle.kts")
   content = File.read(path)
 
   new_content = content.gsub(/(globalVersionCode\s*=\s*)(\d+)/) do
@@ -94,7 +94,7 @@ def increment_version_code(path = "../version.gradle")
   File.write(path, new_content)
 end
 
-def increment_version_string(part = :patch, path = "../version.gradle")
+def increment_version_string(part = :patch, path = "../version.gradle.kts")
   content = File.read(path)
 
   new_content = content.gsub(/(globalVersionName\s*=\s*")(\d+)\.(\d+)\.(\d+)\.(\d+)(")/) do
@@ -265,7 +265,7 @@ end
 
 # Returns local, beta, prod_version_code
 def get_version_codes
-  local, _ = get_version_info("../../version.gradle")
+  local, _ = get_version_info("../../version.gradle.kts")
   beta = google_play_track_version_codes(track: "beta")
   prod = google_play_track_version_codes(track: "production")
 
@@ -319,7 +319,7 @@ lane :query_all_version_names do
       info = read_json_file(info_file)
       package_name = info.key?('package_name') ? info['package_name'] : "net.kenstir.apps.#{app}"
 
-      _, local_version = get_version_info("../version.gradle")
+      _, local_version = get_version_info("../version.gradle.kts")
 
       # NB: If we omit package_name and json_key, the Supply client is
       # reused, returning info for the wrong project and exhausing the
@@ -350,39 +350,39 @@ end
 #-----------------------------------------
 # maintaining version numbers
 
-desc "Bump major number in version.gradle"
+desc "Bump major number in version.gradle.kts"
 lane :bump_version_major do
   increment_version_string(:major)
   print_build_info
 end
 
-desc "Bump minor number in version.gradle"
+desc "Bump minor number in version.gradle.kts"
 lane :bump_version_minor do
   increment_version_string(:minor)
   print_build_info
 end
 
-desc "Bump patch number in version.gradle"
+desc "Bump patch number in version.gradle.kts"
 lane :bump_version_patch do
   increment_version_string(:patch)
   print_build_info
 end
 
-desc "Bump build number in version.gradle"
+desc "Bump build number in version.gradle.kts"
 lane :bump_version_build do
   increment_version_string(:build)
   print_build_info
 end
 
-desc "Bump version code in version.gradle"
+desc "Bump version code in version.gradle.kts"
 lane :bump_version_code do
   increment_version_code
   print_build_info
 end
 
-desc "Print the version numbers from version.gradle"
+desc "Print the version numbers from version.gradle.kts"
 lane :print_build_info do
-  version_code, version_name = get_version_info("../version.gradle")
+  version_code, version_name = get_version_info("../version.gradle.kts")
   msg("version_code: #{version_code}")
   msg("version_name: #{version_name}")
 end

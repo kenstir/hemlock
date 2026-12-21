@@ -63,7 +63,7 @@ class Event : HashMap<String, Any?> {
             (get("payload") as? OSRFObject)?.let {
                 return it["fail_part"] as String?
             }
-            return null
+            return get("fail_part") as String?
         }
 
     val code: Int
@@ -116,6 +116,21 @@ class Event : HashMap<String, Any?> {
             // case: obj has a result which is an event
             if (resultObj != null && isEvent(resultObj)) {
                 return Event(resultObj.map)
+            }
+
+            // case: obj has a result which has success:0
+            // e.g. {"result":{"place_unfillable":0,"success":0,"age_protected_copy":null},"target":123456}
+            // We have to fake a last_event with fail_part to get the error message we want.
+            // See also Holds::check_title_hold()
+            if (resultObj != null) {
+                val success = resultObj.getInt("success")
+                val placeUnfillable = resultObj.getInt("place_unfillable")
+                if (success == 0 && placeUnfillable != null) {
+                    val map = resultObj.map.toMutableMap()
+                    // set fail_part to "no_ultimate_items" if not already set
+                    map.getOrPut("fail_part") { "no_ultimate_items" }
+                    return Event(map)
+                }
             }
 
             // case: obj has a result that is an array of events

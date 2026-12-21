@@ -1,3 +1,18 @@
+## 5.3.0
+
+### New
+* Target Android 17 to get latest performance improvements
+* Update minimum version to Android 7 (API 24) as required by Firebase and Jetpack/AndroidX
+
+### Fixed
+* Report "No internet connection" if login fails and the device is offline.  This improves on "Unable to resolve host".
+* Report "Can't connect to server" if login fails and the server is offline.  This improves on "Response is not JSON" or "Connect timeout has expired".  Add "turn off your VPN or exclude the X app" if a VPN is active.
+* Fix issue where advanced hold failed silently, but should have failed with "The system could not find any items to match this hold request".
+* Do not allow tap-to-zoom on missing jacket cover
+* chore: Upgrade to Android Studio Rabbit 3 and AGP 9.5.0
+* chore: Upgrade app dependencies to fix bugs, improve performance, and reduce tech debt
+* chore: Migrate build scripts to modern kotlin DSL
+
 ## 5.2.0
 
 ### New

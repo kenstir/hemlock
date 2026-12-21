@@ -370,6 +370,17 @@ class GatewayResultTest {
         assertEquals("User already has an open hold on the selected item", result.errorMessage)
     }
 
+    /// Place hold fails slightly differently when using .override
+    @Test
+    fun test_placeHold_failWithHoldExistsOverride() {
+        val json = """
+            {"payload":[{"result":{"ilsevent":"5000","textcode":"PERM_FAILURE","desc":"Permission Denied","ilsperm":"HOLD_EXISTS.override"},"target":5565605}],"status":200}
+            """
+        val result = GatewayResult.create(json)
+        assertTrue(result.failed)
+        assertEquals("Permission Denied", result.errorMessage)
+    }
+
     /// This hold response has a payload with a result that is an event (not a list of events)
     @Test
     fun test_placeHold_failWithDatabaseError() {
@@ -397,6 +408,18 @@ class GatewayResultTest {
     fun test_titleHoldIsPossible_fail() {
         val json = """
             {"payload":[{"last_event":{"ilsevent":"1714","textcode":"HIGH_LEVEL_HOLD_HAS_NO_COPIES","desc":"A hold request at a higher level than copy has been attempted, but there are no copies that belonging to the higher-level unit.","payload":{"fail_part":"no_ultimate_items"}},"place_unfillable":1,"age_protected_copy":null,"success":0}],"status":200}
+            """
+        val result = GatewayResult.create(json)
+        assertTrue(result.failed)
+        assertEquals("The system could not find any items to match this hold request", result.errorMessage)
+    }
+
+    // placeHold also can fail with "success":0.
+    // See Holds::check_title_hold().
+    @Test
+    fun test_placeHold_failWithPlaceUnfillable() {
+        val json = """
+            {"payload":[{"result":{"place_unfillable":0,"success":0,"age_protected_copy":null},"target":1818260}],"status":200}
             """
         val result = GatewayResult.create(json)
         assertTrue(result.failed)
