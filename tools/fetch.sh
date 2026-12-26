@@ -37,7 +37,7 @@ if [ ! -f "$settings" ]; then
 fi
 
 # scrape url from $settings xml
-url=$(fgrep -m1 '"app_base_url"' $settings)
+url=$(grep -F -m1 '"app_base_url"' $settings)
 url=${url%<*}
 url=${url#*>}
 test -n "$url" || {
